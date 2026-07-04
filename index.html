@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+h2{
+    text-align:center;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.error{
+    color:red;
+    font-size:14px;
+}
+
+.output{
+    margin-top:20px;
+    background:#e8f5e9;
+    padding:15px;
+    border-radius:8px;
+    display:none;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Student Registration Form</h2>
+
+<form id="myForm">
+
+<label>Full Name</label>
+<input type="text" id="name">
+<div class="error" id="nameError"></div>
+
+<label>Email</label>
+<input type="email" id="email">
+<div class="error" id="emailError"></div>
+
+<label>Mobile Number</label>
+<input type="text" id="mobile">
+<div class="error" id="mobileError"></div>
+
+<label>Date of Birth</label>
+<input type="date" id="dob">
+<div class="error" id="dobError"></div>
+
+<label>Gender</label>
+<select id="gender">
+<option value="">Select</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<br><br>
+
+<button type="submit">Submit</button>
+
+</form>
+
+<div class="output" id="output">
+
+<h3>Registration Successful</h3>
+
+<p><strong>Name:</strong> <span id="outName"></span></p>
+
+<p><strong>Email:</strong> <span id="outEmail"></span></p>
+
+<p><strong>Mobile:</strong> <span id="outMobile"></span></p>
+
+<p><strong>Gender:</strong> <span id="outGender"></span></p>
+
+<p><strong>Date of Birth:</strong> <span id="outDob"></span></p>
+
+<p><strong>Age:</strong> <span id="outAge"></span> Years</p>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("myForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+document.getElementById("nameError").innerHTML="";
+document.getElementById("emailError").innerHTML="";
+document.getElementById("mobileError").innerHTML="";
+document.getElementById("dobError").innerHTML="";
+
+let name=document.getElementById("name").value.trim();
+let email=document.getElementById("email").value.trim();
+let mobile=document.getElementById("mobile").value.trim();
+let dob=document.getElementById("dob").value;
+let gender=document.getElementById("gender").value;
+
+let valid=true;
+
+if(name==""){
+document.getElementById("nameError").innerHTML="Name is required";
+valid=false;
+}
+
+let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+if(!email.match(emailPattern)){
+document.getElementById("emailError").innerHTML="Enter valid email";
+valid=false;
+}
+
+let mobilePattern=/^[0-9]{10}$/;
+
+if(!mobile.match(mobilePattern)){
+document.getElementById("mobileError").innerHTML="Enter valid 10-digit mobile number";
+valid=false;
+}
+
+if(dob==""){
+document.getElementById("dobError").innerHTML="Select Date of Birth";
+valid=false;
+}
+
+if(valid){
+
+let birth=new Date(dob);
+let today=new Date();
+
+let age=today.getFullYear()-birth.getFullYear();
+
+let month=today.getMonth()-birth.getMonth();
+
+if(month<0 || (month===0 && today.getDate()<birth.getDate())){
+age--;
+}
+
+document.getElementById("outName").innerHTML=name;
+document.getElementById("outEmail").innerHTML=email;
+document.getElementById("outMobile").innerHTML=mobile;
+document.getElementById("outGender").innerHTML=gender;
+document.getElementById("outDob").innerHTML=dob;
+document.getElementById("outAge").innerHTML=age;
+
+document.getElementById("output").style.display="block";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
